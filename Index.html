@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Priya ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Georgia', serif;
+      color: white;
+      text-align: center;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 35px;
+      border-radius: 22px;
+      backdrop-filter: blur(12px);
+      max-width: 360px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      z-index: 2;
+    }
+
+    h1 { font-size: 26px; margin-bottom: 10px; }
+    h2 { font-size: 22px; margin: 22px 0; }
+
+    .poem {
+      font-size: 15px;
+      line-height: 1.6;
+      margin: 18px 0;
+      opacity: 0.95;
+    }
+
+    button {
+      background: white;
+      color: #ff4f7a;
+      border: none;
+      padding: 12px 26px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 8px;
+      position: relative;
+    }
+
+    #noBtn { position: absolute; }
+
+    .music-hint {
+      font-size: 12px;
+      opacity: 0.8;
+      margin-top: 15px;
+    }
+
+    /* ❤️ Heart rain */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear forwards;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* 💌 Love screen */
+    #loveScreen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff416c, #ff4b2b);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 5;
+    }
+
+    #loveScreen h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    #loveScreen p {
+      font-size: 18px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎵 Background music -->
+  <!-- Put paradise.mp3 in SAME folder -->
+  <audio id="bgMusic" loop>
+    <source src="paradise.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="box" onclick="playMusicOnce()">
+    <h1>Hey Priya ❤️</h1>
+
+    <div class="poem">
+      In a world that never slows down,<br>
+      you are my calm, my constant, my home.<br>
+      If love had a name,<br>
+      it would quietly sound like yours.
+    </div>
+
+    <h2>Will you be my Valentine? 💌</h2>
+
+    <button onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn" onmouseover="moveNo()">NO 🙃</button>
+
+    <div class="music-hint">(Tap anywhere to play music 🎧)</div>
+  </div>
+
+  <!-- 💖 I Love You Screen -->
+  <div id="loveScreen">
+    <h1>I Love You ❤️</h1>
+    <p>Now, tomorrow, always.</p>
+  </div>
+
+  <script>
+    let musicPlayed = false;
+
+    function playMusicOnce() {
+      if (!musicPlayed) {
+        document.getElementById("bgMusic").play();
+        musicPlayed = true;
+      }
+    }
+
+    function moveNo() {
+      const btn = document.getElementById("noBtn");
+      btn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+      btn.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    }
+
+    function yesClicked() {
+      document.getElementById("loveScreen").style.display = "flex";
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
